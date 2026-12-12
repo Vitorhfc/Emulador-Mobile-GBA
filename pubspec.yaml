@@ -1,0 +1,30 @@
+name: gba_player
+description: GBA Player — emulador de Game Boy Advance (EmulatorJS/mGBA) empacotado como app mobile.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_inappwebview: ^6.1.5
+  file_picker: ^11.0.3
+  path_provider: ^2.1.4
+  share_plus: ^10.1.0
+  google_sign_in: ^6.2.2
+  wakelock_plus: ^1.2.8
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  # O servidor local (lib/local_server.dart) serve estas pastas via rootBundle.
+  # O Flutter não é recursivo: cada subpasta precisa estar listada.
+  assets:
+    - assets/web/
+    - assets/web/css/
+    - assets/web/js/

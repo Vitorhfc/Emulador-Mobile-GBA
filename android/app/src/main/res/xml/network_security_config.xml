@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A interface é servida por um servidor HTTP só de loopback dentro do app (lib/local_server.dart).
+     O Android bloqueia HTTP puro por padrão; liberamos apenas para o próprio aparelho. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

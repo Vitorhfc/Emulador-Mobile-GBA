@@ -1,0 +1,32 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+pubspec.lock
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Plataformas geradas
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+
+# ROMs e saves nunca vão para o repositório
+*.gba
+*.zip
+*.7z
+*.sav
+*.srm
+*.state

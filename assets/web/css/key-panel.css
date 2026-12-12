@@ -1,0 +1,43 @@
+/* key-panel.css: painel de remapeamento de teclas. */
+
+/* ---------- Teclas ---------- */
+.key-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.key-group {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font: 500 11px var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.key-group:first-child { margin-top: 0; }
+.key-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 3px 3px 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-key);
+  background: var(--body);
+  font-size: 13px;
+}
+.key-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.key-btn {
+  min-width: 54px;
+  min-height: 30px;
+  padding: 0 8px;
+  font: 500 12px var(--mono);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 var(--line-2);
+}
+.key-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 1px 0 #fff; }
+.key-btn.listening {
+  background: var(--accent);
+  border-color: var(--accent-2);
+  color: #fff;
+  animation: pulse 1s steps(2, end) infinite;
+}
+.key-actions { margin-top: 12px; }
+@keyframes pulse { 50% { opacity: .55; } }

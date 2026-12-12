@@ -1,0 +1,70 @@
+/* responsive.css: telas menores (gaveta de painéis), janelas baixas e redução de movimento. Carregado por último. */
+
+/* ---------- Telas menores: painéis viram uma gaveta ---------- */
+@media (max-width: 1300px) {
+  .lbl-optional { display: none; }
+}
+
+@media (max-width: 1100px) {
+  #stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "center"; }
+  body.playing #panelToggle { display: inline-flex; }
+  .brand-sub { display: none; }
+
+  .drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 70;
+    width: min(340px, 90vw);
+    padding: 16px;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--line-2);
+    box-shadow: 8px 0 24px -12px rgba(30, 28, 25, .5);
+    transform: translateX(-105%);
+    transition: transform .25s ease;
+  }
+  body.drawer-open .drawer { transform: none; }
+  .btn.drawer-close { display: inline-flex; align-self: flex-start; }
+  .side { overflow: visible; }
+  .side-note { margin-top: 0; }
+  .drawer-backdrop {
+    z-index: 65;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 28, 25, .45);
+  }
+  body.drawer-open .drawer-backdrop { display: block; }
+}
+
+@media (max-width: 760px) {
+  .dropzone { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .slot { padding: 24px 16px; }
+  .bar { padding: 0 12px; gap: 10px; }
+  .brand-name { font-size: 13px; }
+  #statusChip { display: none; }
+  #panelToggle { padding: 0 10px; }
+  .statusbar { gap: 8px; }
+  .actions .btn span { display: none; }
+  .actions .btn { width: 36px; padding: 0; }
+  body.playing main { padding: 10px; }
+  .console { padding: 8px; border-radius: 10px; }
+  .console-top { gap: 8px; font-size: 11px; }
+}
+
+/* Janelas baixas (celular deitado): compacta o topo */
+@media (max-height: 560px) {
+  .bar { height: 44px; padding: 0 14px; }
+  .brand-mark { width: 28px; height: 20px; }
+  .brand-name { font-size: 13px; }
+  .brand-sub, .console-top { display: none; }
+  body.playing main { padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

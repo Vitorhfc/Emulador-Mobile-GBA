@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>GBA Player</title>
+  <meta name="description" content="Emulador de Game Boy Advance no navegador, com saves, teclas remapeáveis e aceleração.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect x='1' y='1' width='26' height='18' rx='5' fill='%231e1c19'/%3E%3Crect x='8' y='4' width='12' height='8' rx='1' fill='%23d6d2c6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/rom-picker.css">
+  <link rel="stylesheet" href="css/console.css">
+  <link rel="stylesheet" href="css/key-panel.css">
+  <link rel="stylesheet" href="css/help.css">
+  <link rel="stylesheet" href="css/drive-dialog.css">
+  <link rel="stylesheet" href="css/immersive.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3.5 4.5V10H9"/></symbol>
+    <symbol id="i-state-save" viewBox="0 0 24 24"><path d="M12 3.5v11M8 10.5l4 4 4-4M5 19.5h14"/></symbol>
+    <symbol id="i-state-load" viewBox="0 0 24 24"><path d="M12 14.5v-11M8 7.5l4-4 4 4M5 19.5h14"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v3.2a2.3 2.3 0 0 1-4.2 1.3L15.5 15h-7l-1.3 1.5A2.3 2.3 0 0 1 3 15.2V12a4 4 0 0 1 4-4z"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h3.5M12.5 7H20M4 12h8.5M17.5 12H20M4 17h1.5M10.5 17H20"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-eject" viewBox="0 0 24 24"><path d="M5 14l7-7 7 7z"/><path d="M5 18.5h14"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H11L10 21l8-10.5H12.5z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3.5v11M8 10.5l4 4 4-4M4 19.5h16"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.5 3.75 3.75 0 0 1 17.5 18z"/></symbol>
+    <symbol id="i-cloud-up" viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 8.5 3.75 3.75 0 0 1 17.5 17"/><path d="M12 20v-8m-3.5 3.5L12 12l3.5 3.5"/></symbol>
+    <symbol id="i-cloud-down" viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 8.5 3.75 3.75 0 0 1 17.5 17"/><path d="M12 12v8m-3.5-3.5L12 20l3.5-3.5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="bar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="18" rx="5" fill="#1e1c19"/>
+          <rect x="8" y="4" width="12" height="8" rx="1" fill="#d6d2c6"/>
+          <path d="M4 11.5h4M6 9.5v4" stroke="#d6d2c6" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="22" cy="12" r="1.3" fill="#c2371f"/>
+          <circle cx="24.2" cy="9.8" r="1.3" fill="#c2371f"/>
+        </svg>
+        <span class="brand-name">GBA Player</span>
+        <span class="brand-sub">mGBA no navegador</span>
+      </div>
+      <span id="statusChip" class="readout" role="status"><i id="led" class="led"></i><span id="statusText">Aguardando ROM</span></span>
+      <button id="panelToggle" type="button" class="btn"><svg class="ico"><use href="#i-menu"/></svg>Painéis</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Escolha da ROM -->
+    <section id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Escolher ROM">
+      <div class="slot">
+        <svg class="cart" viewBox="0 0 160 96" aria-hidden="true">
+          <path d="M14 10h132a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#cfcabd" stroke="#1e1c19" stroke-width="2"/>
+          <path d="M14 23h132" stroke="#1e1c19" stroke-opacity=".2"/>
+          <rect x="40" y="32" width="80" height="44" fill="#f6f4ef" stroke="#1e1c19" stroke-width="2"/>
+          <path d="M40 32h80v10H40z" fill="#c2371f"/>
+          <path d="M49 52h62M49 60h46M49 68h54" stroke="#8b867b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M23 57l6-9 6 9z" fill="#1e1c19"/>
+          <path d="M29 57v14" stroke="#1e1c19" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h2>Insira um cartucho</h2>
+        <p>Arraste a ROM para cá ou <span class="link">escolha o arquivo</span></p>
+        <p class="formats"><span>GBA</span><span>ZIP</span><span>7Z</span></p>
+        <button id="driveOpen" type="button" class="btn slot-drive"><svg class="ico"><use href="#i-cloud"/></svg>Abrir do Google Drive</button>
+        <input id="romInput" type="file" accept=".gba,.zip,.7z" hidden>
+        <p id="error" class="error" hidden></p>
+      </div>
+      <dl class="specs">
+        <div><dt>Aceleração</dt><dd>De 1,5x a 20x, com tecla de atalho própria.</dd></div>
+        <div><dt>Saves</dt><dd>Importe, exporte ou sincronize com o Google Drive.</dd></div>
+        <div><dt>Controles</dt><dd>Teclado remapeável e gamepad.</dd></div>
+      </dl>
+    </section>
+
+    <!-- Jogo -->
+    <section id="stage" class="stage" hidden>
+      <div class="stage-center">
+        <div class="console">
+          <div class="console-top">
+            <span class="ro"><i class="led on"></i><span id="roStateText">Carregando</span></span>
+            <span class="ro kbd-ind" data-state="active"><svg class="ico"><use href="#i-keyboard"/></svg><span class="kbd-text">Teclado ativo</span><i class="led"></i></span>
+            <span class="ro ro-right" id="roSpeed"><svg class="ico"><use href="#i-bolt"/></svg><span id="roSpeedText">1x</span></span>
+          </div>
+          <div class="screen-frame">
+            <div id="game"></div>
+          </div>
+          <div class="statusbar">
+            <span class="rom" id="romName"></span>
+            <div class="transport" role="group" aria-label="Controles do emulador">
+              <button id="playToggle" type="button" class="btn btn-dark btn-icon" aria-pressed="false" aria-label="Pausar" title="Pausar">
+                <svg class="ico ico-pause"><use href="#i-pause"/></svg>
+                <svg class="ico ico-play"><use href="#i-play"/></svg>
+              </button>
+              <button id="restartBtn" type="button" class="btn btn-dark btn-icon" title="Reiniciar o jogo" aria-label="Reiniciar o jogo"><svg class="ico"><use href="#i-restart"/></svg></button>
+              <button id="stateSave" type="button" class="btn btn-dark btn-icon" title="Salvar estado (fica no navegador)" aria-label="Salvar estado"><svg class="ico"><use href="#i-state-save"/></svg></button>
+              <button id="stateLoad" type="button" class="btn btn-dark btn-icon" title="Carregar estado salvo" aria-label="Carregar estado"><svg class="ico"><use href="#i-state-load"/></svg></button>
+              <button id="gamepadBtn" type="button" class="btn btn-dark btn-icon" title="Configurar gamepad" aria-label="Configurar gamepad"><svg class="ico"><use href="#i-gamepad"/></svg></button>
+              <button id="settingsBtn" type="button" class="btn btn-dark btn-icon" title="Ajustes do emulador (vídeo, som, cheats)" aria-label="Ajustes do emulador"><svg class="ico"><use href="#i-settings"/></svg></button>
+            </div>
+            <div class="actions">
+              <button id="fsToggle" type="button" class="btn btn-dark" aria-pressed="false" title="Esconde tudo e deixa só o jogo ocupando a janela"><svg class="ico"><use href="#i-maximize"/></svg><span class="lbl-optional">Maximizar</span></button>
+              <button id="changeRom" type="button" class="btn btn-dark btn-eject" title="Trocar de ROM"><svg class="ico"><use href="#i-eject"/></svg><span>Trocar ROM</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+      <div class="drawer">
+        <button id="drawerClose" type="button" class="btn drawer-close"><svg class="ico"><use href="#i-close"/></svg>Fechar painéis</button>
+
+        <aside class="side side-left">
+          <div class="panel" id="speedPanel">
+            <div class="panel-head"><h3>Velocidade</h3><span class="num">01</span></div>
+            <button id="speedToggle" type="button" class="btn btn-accent btn-wide" aria-pressed="false" disabled>
+              <svg class="ico"><use href="#i-bolt"/></svg><span>Acelerar</span><kbd id="speedKeyHint">Q</kbd>
+            </button>
+            <div id="speedSeg" class="seg" role="group" aria-label="Velocidade da aceleração">
+              <button type="button" class="seg-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+              <button type="button" class="seg-btn" data-speed="2" aria-pressed="true">2x</button>
+              <button type="button" class="seg-btn" data-speed="3" aria-pressed="false">3x</button>
+              <button type="button" class="seg-btn" data-speed="4" aria-pressed="false">4x</button>
+              <button type="button" class="seg-btn" data-speed="5" aria-pressed="false">5x</button>
+              <button type="button" class="seg-btn" data-speed="8" aria-pressed="false">8x</button>
+              <button type="button" class="seg-btn" data-speed="10" aria-pressed="false">10x</button>
+              <button type="button" class="seg-btn" data-speed="custom" aria-pressed="false">Outro…</button>
+            </div>
+            <div id="speedCustomWrap" class="field" hidden>
+              <label for="speedCustom">Velocidade</label>
+              <input id="speedCustom" type="number" min="1.1" max="20" step="0.5" value="2" aria-describedby="speedCustomUnit">
+              <span id="speedCustomUnit">x</span>
+            </div>
+            <p id="speedStatus" class="status">Velocidade normal (1x)</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Save do jogo</h3><span class="num">02</span></div>
+            <div class="panel-row">
+              <button id="saveImport" type="button" class="btn" disabled><svg class="ico"><use href="#i-folder"/></svg>Importar</button>
+              <button id="saveExport" type="button" class="btn" disabled><svg class="ico"><use href="#i-export"/></svg>Exportar</button>
+              <button id="saveDrive" type="button" class="btn btn-wide" disabled title="Sincroniza o save com o Google Drive"><svg class="ico"><use href="#i-cloud"/></svg>Sincronizar com o Drive</button>
+              <input id="saveFile" type="file" accept=".sav,.srm" hidden>
+            </div>
+            <p id="saveStatus" class="status">Salve dentro do jogo antes de exportar.</p>
+          </div>
+
+          <p class="note side-note">Use apenas ROMs de jogos que você possui. Este site não inclui nem distribui ROMs.</p>
+        </aside>
+
+        <aside class="side side-right">
+          <div class="panel">
+            <div class="panel-head"><h3>Teclas</h3><span class="num">03</span></div>
+            <div id="keyGrid" class="key-grid"></div>
+            <div class="panel-row key-actions">
+              <button id="keysReset" type="button" class="btn">Restaurar padrão</button>
+            </div>
+            <p id="keyStatus" class="status">Clique em uma ação e aperte a nova tecla (Esc cancela).</p>
+          </div>
+        </aside>
+      </div>
+
+      <button id="fsExit" type="button" class="btn fs-exit"><svg class="ico"><use href="#i-minimize"/></svg>Sair da tela cheia (Esc)</button>
+      <div class="hud"><span class="ro kbd-ind" data-state="active"><svg class="ico"><use href="#i-keyboard"/></svg><span class="kbd-text">Teclado ativo</span><i class="led"></i></span></div>
+    </section>
+
+    <!-- Ajuda -->
+    <details class="help" open>
+      <summary>Controles padrão (teclado) — dá pra mudar no painel "Teclas"</summary>
+      <div class="help-body">
+        <ul class="keys">
+          <li><kbd>↑ ↓ ← →</kbd>Direcional</li>
+          <li><kbd>X</kbd>A</li>
+          <li><kbd>Z</kbd>B</li>
+          <li><kbd>A</kbd>L</li>
+          <li><kbd>S</kbd>R</li>
+          <li><kbd>Enter</kbd>Start</li>
+          <li><kbd>Shift</kbd>Select</li>
+          <li><kbd>Q</kbd>Acelerar (liga/desliga)</li>
+        </ul>
+        <p>O indicador <strong>Teclado ativo</strong>, acima da tela, mostra quando o jogo está recebendo as teclas; ele acende a cada tecla pressionada. Se aparecer em âmbar, clique na janela ou fora de um campo de texto.</p>
+        <p>Os botões embaixo da tela pausam, reiniciam e salvam/carregam o <strong>estado</strong> do jogo (fica guardado no próprio navegador). Shaders, cheats e mais opções ficam em <strong>Ajustes</strong>. No modo maximizado, a barra do emulador aparece ao mover o mouse.</p>
+        <p class="note">Use apenas ROMs de jogos que você possui. Este site não inclui nem distribui ROMs.</p>
+      </div>
+    </details>
+  </main>
+
+  <!-- Google Drive -->
+  <dialog id="driveDialog" class="dlg" aria-labelledby="driveTitle">
+    <div class="dlg-head">
+      <h2 id="driveTitle"><svg class="ico"><use href="#i-cloud"/></svg>Google Drive</h2>
+      <button id="driveClose" type="button" class="btn btn-ghost btn-icon" aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <p class="dlg-intro">Abra ROMs, importe saves e guarde o save do jogo atual como <code>.sav</code> em uma pasta do Google Drive.</p>
+
+      <section class="drive-account">
+        <div id="driveConnect" class="dlg-form">
+          <button type="button" class="btn btn-accent" id="driveLogin">Entrar com o Google</button>
+          <p class="hint">Necessário para enviar saves e para abrir pastas que não são públicas.</p>
+        </div>
+        <div id="driveConnected" class="dlg-row" hidden>
+          <p id="driveWho" class="readout readout-wide"></p>
+          <button type="button" class="btn btn-ghost" id="driveDisconnect"><svg class="ico"><use href="#i-logout"/></svg>Sair</button>
+        </div>
+      </section>
+
+      <form id="driveFolderForm" class="dlg-form">
+        <label for="driveFolder">Link da pasta</label>
+        <div class="dlg-row">
+          <input id="driveFolder" type="text" inputmode="url" placeholder="https://drive.google.com/drive/folders/…" autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn" id="driveRefresh">Abrir</button>
+        </div>
+        <p class="hint">Pastas compartilhadas como "Qualquer pessoa com o link" abrem sem login. Com login, deixe vazio para usar a pasta "GBA Player Saves".</p>
+      </form>
+
+      <p id="driveInfo" class="drive-info"></p>
+
+      <section id="driveFiles" hidden>
+        <h3 class="drive-group">ROMs</h3>
+        <p id="driveRomNote" class="hint" hidden>Já há um jogo rodando. Para abrir outra ROM, use o botão de ejetar e volte à tela inicial.</p>
+        <ul id="driveRomList" class="drive-list"></ul>
+
+        <h3 class="drive-group">Saves</h3>
+        <p id="driveSaveNote" class="hint">Abra uma ROM para poder importar um save.</p>
+        <ul id="driveSaveList" class="drive-list"></ul>
+
+        <div class="dlg-actions">
+          <button type="button" class="btn btn-accent" id="driveUpload"><svg class="ico"><use href="#i-cloud-up"/></svg>Enviar save</button>
+          <button type="button" class="btn" id="driveDownload"><svg class="ico"><use href="#i-cloud-down"/></svg>Baixar do Drive</button>
+        </div>
+      </section>
+
+      <p id="driveMsg" class="status" hidden></p>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/keymap.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/rom-loader.js"></script>
+  <script src="js/speed.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/key-remap.js"></script>
+  <script src="js/keyboard-input.js"></script>
+  <script src="js/emu-controls.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/drive-api.js"></script>
+  <script src="js/drive-ui.js"></script>
+  <script src="js/mobile-bridge.js"></script>
+  <script src="js/touch-controls.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
